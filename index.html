@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özel Anka Ağız ve Diş Sağlığı Polikliniği</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- GENEL AYARLAR --- */
+        :root {
+            --primary-color: #00bcd4; /* Anka Logo Turkuazı */
+            --secondary-color: #2c3e50; /* Koyu Gri/Mavi */
+            --bg-light: #f4fcfd;
+            --white: #ffffff;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--primary-color); font-size: 30px; }
+
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary-color); }
+
+        .btn-randevu {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-randevu:hover { background: #008ba3; }
+
+        /* --- HERO BÖLÜMÜ --- */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(0, 188, 212, 0.7)), url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 80px;
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; }
+
+        /* --- HİZMETLER --- */
+        .services { padding: 80px 0; text-align: center; }
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .service-card i {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 { margin-bottom: 15px; color: var(--secondary-color); }
+
+        /* --- HEKİMLERİMİZ --- */
+        .doctors { background: var(--white); padding: 80px 0; text-align: center; }
+        
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .doctor-card {
+            background: var(--bg-light);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .doctor-card:hover { transform: scale(1.02); }
+
+        .doctor-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background-color: #ddd; 
+        }
+
+        .doctor-info { padding: 20px; }
+        .doctor-info h3 { color: var(--secondary-color); margin-bottom: 5px; }
+        .doctor-info p { color: var(--primary-color); font-weight: 600; font-size: 0.9rem; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-box h3 { color: var(--primary-color); margin-bottom: 20px; }
+        .footer-box p, .footer-box li { margin-bottom: 10px; color: #ddd; }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        
+        .address-link:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* --- MOBİL UYUMLULUK --- */
+        @media (max-width: 992px) {
+            .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; height: auto; padding: 15px; }
+            .nav-links { flex-direction: column; gap: 10px; margin: 15px 0; } 
+            .hero h1 { font-size: 2rem; }
+            .doctors-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fa-solid fa-tooth"></i>
+                ÖZEL ANKA
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#hero">Anasayfa</a></li>
+                    <li><a href="#services">Tedaviler</a></li>
+                    <li><a href="#doctors">Hekimlerimiz</a></li>
+                    <li><a href="#contact">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="container">
+            <h1>Yüzünüzden Gülümseme Eksik Olmasın</h1>
+            <p>Anka Ağız ve Diş Sağlığı Polikliniği olarak, en yeni teknolojilerle sağlığınız için çalışıyoruz.</p>
+            <a href="tel:05528780088" class="btn-randevu">Randevu Oluştur</a>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Tedavilerimiz</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fa-solid fa-teeth"></i>
+                    <h3>Protetik Diş Tedavileri</h3>
+                    <p>Eksik dişlerin yerini doldurarak fonksiyon ve estetiğin geri kazandırılması.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <h3>Gülüş Tasarımı</h3>
+                    <p>Size özel estetik planlama ile hayalinizdeki gülüşe kavuşun.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-screw"></i>
+                    <h3>İmplantoloji</h3>
+                    <p>Doğal dişe en yakın alternatif olan implant tedavileri.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-teeth-open"></i>
+                    <h3>Ortodonti</h3>
+                    <p>Çapraşık dişlerin düzeltilmesi ve çene ilişkilerinin düzenlenmesi.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-gem"></i>
+                    <h3>Restoratif Tedaviler</h3>
+                    <p>Diş dokusundaki kayıpların estetik dolgularla onarılması.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-hand-holding-medical"></i>
+                    <h3>Periodontoloji</h3>
+                    <p>Diş eti hastalıklarının teşhisi ve tedavisi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="doctors" id="doctors">
+        <div class="container">
+            <h2 class="section-title">Hekimlerimiz</h2>
+            <p style="margin-bottom: 30px; color: #666;">Alanında uzman kadromuzla tanışın.</p>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <img src="aymilay bilgin.jpeg" alt="Hekim 1" class="doctor-img">
+                    <div class="doctor-info">
+                        <h3>Dt. Aymilay BİLGİN</h3>
+                        <p>Diş Hekimi</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <img src="ilknur yardım.jpeg" alt="Hekim 2" class="doctor-img">
+                    <div class="doctor-info">
+                        <h3>Dt. İlknur YARDIM</h3>
+                        <p>Diş Hekimi</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <img src="ömer faruk bilgin.jpeg" alt="Hekim 3" class="doctor-img">
+                    <div class="doctor-info">
+                        <h3>Dt. Ömer Faruk BİLGİN</h3>
+                        <p>Diş Hekimi</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <img src="rıdvan kaya.jpeg" alt="Hekim 4" class="doctor-img">
+                    <div class="doctor-info">
+                        <h3>Dt. Rıdvan KAYA</h3>
+                        <p>Diş Hekimi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-box">
+                    <h3>İletişim</h3>
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i> 
+                        <a href="https://www.google.com/maps/search/?api=1&query=Hocaalizade,+Hoca+Alizade+Cd.+no:+6/A,+16010+Osmangazi/Bursa" target="_blank" class="address-link" style="color: inherit; text-decoration: none;">
+                            Hocaalizade, Hoca Alizade Cd. no: 6/A, 16010 Osmangazi/Bursa
+                        </a>
+                    </p>
+                    <p><i class="fa-solid fa-phone"></i> 0552 878 00 88</p>
+                </div>
+
+                <div class="footer-box">
+                    <h3>Bizi Takip Edin</h3>
+                    <p>Güncel paylaşımlar ve bilgilendirmeler için Instagram adresimiz:</p>
+                    <a href="https://instagram.com/ankadispol" target="_blank" class="social-link">
+                        <i class="fa-brands fa-instagram"></i> @ankadispol
+                    </a>
+                </div>
+
+                <div class="footer-box">
+                    <h3>Konum</h3>
+                    <p>Osmangazi, Bursa</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Hocaalizade,+Hoca+Alizade+Cd.+no:+6/A,+16010+Osmangazi/Bursa" target="_blank" style="text-decoration:none;">
+                        <div style="width: 100%; height: 100px; background: #445; display:flex; align-items:center; justify-content:center; border-radius:5px; transition: 0.3s; cursor: pointer;">
+                            <i class="fa-solid fa-map-location-dot" style="font-size:30px; color:#aaa;"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 Özel Anka Ağız ve Diş Sağlığı Polikliniği. Tüm Hakları Saklıdır.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
